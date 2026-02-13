@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova Store | Premium Tech Accessories</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#8B5CF6', // Violet
+                        secondary: '#EC4899', // Pink
+                        dark: '#0F172A', // Slate 900
+                        card: '#1E293B', // Slate 800
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, rgba(15, 23, 42, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                        NOVA<span class="text-primary">.</span>STORE
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-white hover:text-primary transition">Home</a>
+                    <a href="shop.html" class="text-gray-300 hover:text-primary transition">Shop</a>
+                    <a href="about.html" class="text-gray-300 hover:text-primary transition">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-primary transition">Contact</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="relative group cursor-pointer">
+                        <ion-icon name="search-outline" class="text-2xl hover:text-primary transition"></ion-icon>
+                    </div>
+                    <a href="cart.html" class="relative group cursor-pointer">
+                        <ion-icon name="cart-outline" class="text-2xl hover:text-primary transition"></ion-icon>
+                        <span id="cart-count"
+                            class="absolute -top-2 -right-2 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden"
+        style="background: linear-gradient(to right, rgba(15, 23, 42, 0.9), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb?auto=format&fit=crop&w=1920&q=80'); background-size: cover; background-position: center; background-attachment: fixed;">
+        <div class="hero-glow animate-pulse"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="text-center lg:text-left">
+                    <h1 class="text-5xl lg:text-7xl font-bold mb-6 leading-tight">
+                        Experience <br>
+                        <span class="gradient-text">Future Sound</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg mb-8 max-w-lg mx-auto lg:mx-0">
+                        Discover premium audio gear and smart accessories designed for the modern lifestyle. Elevate
+                        your daily tech with Nova Store.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="shop.html"
+                            class="px-8 py-4 bg-gradient-to-r from-primary to-secondary rounded-full font-semibold hover:opacity-90 transition transform hover:scale-105 shadow-lg shadow-purple-500/30">
+                            Shop Now
+                        </a>
+                        <a href="#featured"
+                            class="px-8 py-4 bg-transparent border border-gray-600 rounded-full font-semibold hover:border-primary hover:text-primary transition">
+                            Explore New
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="relative animate-float block w-full aspect-square bg-gradient-to-br from-primary/20 to-secondary/20 rounded-full blur-3xl absolute top-0 right-0 -z-10">
+                </div>
+                <!-- Placeholder for Hero Image -->
+                <div class="relative animate-float flex justify-center">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+                        alt="Premium Headphones"
+                        class="rounded-3xl shadow-2xl border border-gray-700/50 w-full max-w-md object-cover glass-card p-2 bg-opacity-20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-20 bg-gray-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-12 text-center">Browse Categories</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Category 1 -->
+                <a href="shop.html?category=headsets"
+                    class="group glass-card rounded-2xl p-6 text-center cursor-pointer hover:bg-gray-800/80">
+                    <div
+                        class="w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/40 transition">
+                        <ion-icon name="headset" class="text-3xl text-primary"></ion-icon>
+                    </div>
+                    <h3 class="font-semibold text-lg group-hover:text-white transition">Headsets</h3>
+                </a>
+                <!-- Category 2 -->
+                <a href="shop.html?category=airpods"
+                    class="group glass-card rounded-2xl p-6 text-center cursor-pointer hover:bg-gray-800/80">
+                    <div
+                        class="w-16 h-16 bg-secondary/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/40 transition">
+                        <ion-icon name="musical-notes" class="text-3xl text-secondary"></ion-icon>
+                    </div>
+                    <h3 class="font-semibold text-lg group-hover:text-white transition">AirPods</h3>
+                </a>
+                <!-- Category 3 -->
+                <a href="shop.html?category=powerbanks"
+                    class="group glass-card rounded-2xl p-6 text-center cursor-pointer hover:bg-gray-800/80">
+                    <div
+                        class="w-16 h-16 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-500/40 transition">
+                        <ion-icon name="battery-charging" class="text-3xl text-blue-400"></ion-icon>
+                    </div>
+                    <h3 class="font-semibold text-lg group-hover:text-white transition">Power Banks</h3>
+                </a>
+                <!-- Category 4 -->
+                <a href="shop.html?category=accessories"
+                    class="group glass-card rounded-2xl p-6 text-center cursor-pointer hover:bg-gray-800/80">
+                    <div
+                        class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-green-500/40 transition">
+                        <ion-icon name="hardware-chip" class="text-3xl text-green-400"></ion-icon>
+                    </div>
+                    <h3 class="font-semibold text-lg group-hover:text-white transition">Accessories</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promotional Banners Section -->
+    <section class="py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Large Banner -->
+                <div class="md:col-span-2 relative h-64 md:h-96 rounded-3xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=1200&q=80"
+                        alt="Sale" class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent flex flex-col justify-center p-8 md:p-12">
+                        <span class="text-primary font-bold tracking-wider uppercase mb-2">Limited Time Offer</span>
+                        <h3 class="text-3xl md:text-5xl font-bold mb-4">Ultimate Gaming Setup</h3>
+                        <p class="text-gray-300 max-w-sm mb-6">Upgrade your battle station with our premium RGB gear.
+                            Flat 20% off this week.</p>
+                        <a href="shop.html?category=headsets"
+                            class="w-max px-8 py-3 bg-white text-dark font-bold rounded-full hover:bg-primary hover:text-white transition">Shop
+                            Now</a>
+                    </div>
+                </div>
+
+                <!-- Side Banners -->
+                <div class="md:col-span-1 flex flex-col gap-6">
+                    <!-- Top Small Banner -->
+                    <div class="relative h-48 md:h-[11.5rem] rounded-3xl overflow-hidden group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?auto=format&fit=crop&w=600&q=80"
+                            alt="AirPods"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-black/50 hover:bg-black/40 transition flex flex-col justify-center p-6">
+                            <h4 class="text-2xl font-bold mb-2">New AirPods</h4>
+                            <a href="shop.html?category=airpods"
+                                class="text-primary font-bold hover:text-white transition flex items-center gap-1">Discover
+                                <ion-icon name="arrow-forward"></ion-icon></a>
+                        </div>
+                    </div>
+                    <!-- Bottom Small Banner -->
+                    <div class="relative h-48 md:h-[11.5rem] rounded-3xl overflow-hidden group cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?auto=format&fit=crop&w=600&q=80"
+                            alt="Powerbanks"
+                            class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute inset-0 bg-black/50 hover:bg-black/40 transition flex flex-col justify-center p-6">
+                            <h4 class="text-2xl font-bold mb-2">Super Charge</h4>
+                            <a href="shop.html?category=powerbanks"
+                                class="text-primary font-bold hover:text-white transition flex items-center gap-1">Shop
+                                Power <ion-icon name="arrow-forward"></ion-icon></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Trending Now</h2>
+                    <p class="text-gray-400">Top picks for this week</p>
+                </div>
+                <a href="shop.html" class="text-primary hover:text-white transition flex items-center gap-2">View All
+                    <ion-icon name="arrow-forward"></ion-icon></a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-products">
+                <!-- Products will be injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="text-2xl font-bold tracking-tighter mb-4 block">
+                        NOVA<span class="text-primary">.</span>STORE
+                    </a>
+                    <p class="text-gray-400 max-w-sm">
+                        Your one-stop destination for premium tech accessories. Quality products, fast delivery, and
+                        excellent customer service.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="shop.html" class="hover:text-primary transition">Shop</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-primary transition">Contact</a></li>
+                        <li><a href="cart.html" class="hover:text-primary transition">My Cart</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <ion-icon name="logo-instagram"></ion-icon>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <ion-icon name="logo-facebook"></ion-icon>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-primary transition text-white">
+                            <ion-icon name="logo-whatsapp"></ion-icon>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                &copy; 2024 Nova Store. All rights reserved. Designed with ❤️ in Sri Lanka.
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

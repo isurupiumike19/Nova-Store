@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - Nova Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: '#0F172A', card: '#1E293B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(139, 92, 246, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .active-filter {
+            background: linear-gradient(to right, #8B5CF6, #EC4899);
+            color: white;
+            border: none;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                        NOVA<span class="text-primary">.</span>STORE
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-primary transition">Home</a>
+                    <a href="shop.html" class="text-white hover:text-primary transition">Shop</a>
+                    <a href="about.html" class="text-gray-300 hover:text-primary transition">About</a>
+                    <a href="contact.html" class="text-gray-300 hover:text-primary transition">Contact</a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <div class="relative group cursor-pointer">
+                        <ion-icon name="search-outline" class="text-2xl hover:text-primary transition"></ion-icon>
+                    </div>
+                    <a href="cart.html" class="relative group cursor-pointer">
+                        <ion-icon name="cart-outline" class="text-2xl hover:text-primary transition"></ion-icon>
+                        <span id="cart-count"
+                            class="absolute -top-2 -right-2 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <section class="pt-32 pb-12 bg-gradient-to-b from-dark to-slate-900 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 gradient-text">Our Collection</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">Explore the finest selection of premium tech accessories. From
+                high-fidelity audio to durable protection.</p>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Filter Tabs -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button onclick="window.location.href='shop.html'"
+                    class="px-6 py-2 rounded-full border border-gray-700 hover:border-primary hover:text-primary transition active-filter">All</button>
+                <button onclick="window.location.href='shop.html?category=headsets'"
+                    class="px-6 py-2 rounded-full border border-gray-700 hover:border-primary hover:text-primary transition">Headsets</button>
+                <button onclick="window.location.href='shop.html?category=airpods'"
+                    class="px-6 py-2 rounded-full border border-gray-700 hover:border-primary hover:text-primary transition">AirPods</button>
+                <button onclick="window.location.href='shop.html?category=powerbanks'"
+                    class="px-6 py-2 rounded-full border border-gray-700 hover:border-primary hover:text-primary transition">Power
+                    Banks</button>
+                <button onclick="window.location.href='shop.html?category=accessories'"
+                    class="px-6 py-2 rounded-full border border-gray-700 hover:border-primary hover:text-primary transition">Accessories</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="shop-products" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Injected via JS -->
+            </div>
+
+            <!-- Pagination (Mock) -->
+            <div class="mt-16 flex justify-center space-x-2">
+                <button class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center">1</button>
+                <button
+                    class="w-10 h-10 rounded-full bg-gray-800 text-gray-400 hover:bg-gray-700 flex items-center justify-center transition">2</button>
+                <button
+                    class="w-10 h-10 rounded-full bg-gray-800 text-gray-400 hover:bg-gray-700 flex items-center justify-center transition"><ion-icon
+                        name="arrow-forward"></ion-icon></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <a href="#" class="text-2xl font-bold tracking-tighter mb-4 block">NOVA<span
+                            class="text-primary">.</span>STORE</a>
+                    <p class="text-gray-400 max-w-sm">Your one-stop destination for premium tech accessories.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="shop.html" class="hover:text-primary transition">Shop</a></li>
+                        <li><a href="about.html" class="hover:text-primary transition">About Us</a></li>
+                        <li><a href="contact.html" class="hover:text-primary transition">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">&copy; 2024 Nova Store.</div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Simple logic to highlight active category button
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get('category');
+        const buttons = document.querySelectorAll('.flex.flex-wrap button');
+        // Reset all
+        buttons.forEach(btn => btn.classList.remove('active-filter'));
+
+        if (!category) {
+            buttons[0].classList.add('active-filter');
+        } else {
+            // This is a naive check by text content match or simple logic
+            // In a real app we'd use data-attributes
+            buttons.forEach(btn => {
+                if (btn.innerText.toLowerCase().replace(' ', '') === category) {
+                    btn.classList.add('active-filter');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

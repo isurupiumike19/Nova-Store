@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Nova Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: { primary: '#8B5CF6', secondary: '#EC4899', dark: '#0F172A', card: '#1E293B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #F8FAFC;
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="text-2xl font-bold tracking-tighter">
+                        NOVA<span class="text-primary">.</span>STORE
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-primary transition">Home</a>
+                    <a href="shop.html" class="text-gray-300 hover:text-primary transition">Shop</a>
+                    <a href="about.html" class="text-gray-300 hover:text-primary transition">About</a>
+                    <a href="contact.html" class="text-white hover:text-primary transition">Contact</a>
+                </div>
+                <!-- ... (same as other pages) ... -->
+                <div class="flex items-center space-x-6">
+                    <a href="cart.html" class="relative group cursor-pointer text-white hover:text-primary transition">
+                        <ion-icon name="cart-outline" class="text-2xl"></ion-icon>
+                        <span id="cart-count"
+                            class="absolute -top-2 -right-2 bg-gradient-to-r from-primary to-secondary text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Section -->
+    <section class="pt-32 pb-20 relative overflow-hidden">
+        <!-- Background Orbs -->
+        <div class="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-3xl -z-10 animate-pulse"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-secondary/20 rounded-full blur-3xl -z-10 animate-pulse">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Contact Info -->
+                <div>
+                    <h1 class="text-5xl font-bold mb-6 leading-tight">Get in <span
+                            class="bg-gradient-to-r from-primary to-secondary text-transparent bg-clip-text">Touch</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg mb-12">
+                        Have questions about our products or need support? We're here to help you 24/7 via WhatsApp or
+                        Email.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-2xl flex items-center gap-6">
+                            <div
+                                class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-400 text-2xl">
+                                <ion-icon name="logo-whatsapp"></ion-icon>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">WhatsApp Support</h3>
+                                <p class="text-gray-400">+94 75 72 64 636</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl flex items-center gap-6">
+                            <div
+                                class="w-12 h-12 rounded-full bg-blue-500/20 flex items-center justify-center text-blue-400 text-2xl">
+                                <ion-icon name="mail-outline"></ion-icon>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Email Us</h3>
+                                <p class="text-gray-400">support@novastore.lk</p>
+                            </div>
+                        </div>
+                        <div class="glass-card p-6 rounded-2xl flex items-center gap-6">
+                            <div
+                                class="w-12 h-12 rounded-full bg-purple-500/20 flex items-center justify-center text-purple-400 text-2xl">
+                                <ion-icon name="location-outline"></ion-icon>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg">Visit Us</h3>
+                                <p class="text-gray-400">123 Tech Street, Colombo 03, Sri Lanka</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="glass-card p-8 rounded-3xl border border-gray-700/50">
+                    <h2 class="text-2xl font-bold mb-6">Send a Message</h2>
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-sm text-gray-400 mb-1 block">First Name</label>
+                                <input type="text"
+                                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition">
+                            </div>
+                            <div>
+                                <label class="text-sm text-gray-400 mb-1 block">Last Name</label>
+                                <input type="text"
+                                    class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-sm text-gray-400 mb-1 block">Email</label>
+                            <input type="email"
+                                class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition">
+                        </div>
+                        <div>
+                            <label class="text-sm text-gray-400 mb-1 block">Message</label>
+                            <textarea rows="4"
+                                class="w-full bg-gray-900 border border-gray-700 rounded-lg px-4 py-3 focus:border-primary focus:outline-none transition"></textarea>
+                        </div>
+                        <button type="submit"
+                            class="w-full py-4 bg-gradient-to-r from-primary to-secondary rounded-xl font-bold shadow-lg shadow-purple-500/30 hover:opacity-90 transition transform hover:scale-[1.02]">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Re-initialize cart count as script.js might run before DOM fully ready if not defer, but script tag is at end so it's fine.
+            // Just ensuring navbar is consistent.
+            updateCartCount();
+        });
+    </script>
+</body>
+
+</html>
